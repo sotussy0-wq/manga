@@ -1,0 +1,497 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--ac:#7F77DD;--ac2:#534AB7;--acl:#EEEDFE;--acl2:#CECBF6;
+--tp:var(--color-text-primary);--ts:var(--color-text-secondary);
+--bg:var(--color-background-primary);--bg2:var(--color-background-secondary);--bg3:var(--color-background-tertiary);
+--bd:var(--color-border-tertiary);--bd2:var(--color-border-secondary);
+--rm:var(--border-radius-md);--rl:var(--border-radius-lg);
+}
+#app{font-family:var(--font-sans);background:var(--bg3);min-height:600px}
+
+#nav{background:var(--bg);border-bottom:0.5px solid var(--bd);padding:0 1rem;display:flex;align-items:center;gap:10px;height:52px;position:sticky;top:0;z-index:200}
+.logo{font-size:17px;font-weight:500;color:var(--ac2);display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+.logo i{font-size:20px;color:var(--ac)}
+#sw{flex:1;max-width:360px;position:relative}
+#sw input{width:100%;padding:7px 10px 7px 32px;border:0.5px solid var(--bd);border-radius:var(--rm);background:var(--bg2);font-size:13px;color:var(--tp)}
+#sw i.si{position:absolute;left:9px;top:50%;transform:translateY(-50%);color:var(--ts);font-size:15px;pointer-events:none}
+#sw .sx{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--ts);font-size:14px;cursor:pointer;display:none}
+#sr{position:absolute;top:40px;left:0;right:0;background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--rl);z-index:300;max-height:280px;overflow-y:auto;display:none}
+#sr.show{display:block}
+.sri{display:flex;align-items:center;gap:8px;padding:9px 10px;cursor:pointer;border-bottom:0.5px solid var(--bd)}
+.sri:hover{background:var(--bg2)}
+.sri img{width:32px;height:44px;object-fit:cover;border-radius:4px;background:var(--bg2);flex-shrink:0}
+.sri .st{font-size:12px;font-weight:500;color:var(--tp);line-height:1.3}
+.sri .ss{font-size:11px;color:var(--ts);margin-top:2px}
+.nav-r{display:flex;gap:4px;margin-left:auto}
+.nb{padding:5px 10px;border-radius:var(--rm);font-size:12px;cursor:pointer;color:var(--ts);background:none;border:none;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.nb:hover,.nb.act{background:var(--acl);color:var(--ac2)}
+.nb i{font-size:15px}
+
+.page{display:none;padding:1rem}
+.page.on{display:block}
+
+.stitle{font-size:14px;font-weight:500;color:var(--tp);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.stitle i{color:var(--ac)}
+
+.gh{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+.gp{padding:4px 10px;border-radius:20px;font-size:12px;border:0.5px solid var(--bd);cursor:pointer;color:var(--ts);background:var(--bg)}
+.gp:hover,.gp.act{background:var(--acl);color:var(--ac2);border-color:var(--acl2)}
+
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:1.5rem}
+.mc{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--rl);overflow:hidden;cursor:pointer;position:relative}
+.mc:hover{border-color:var(--ac)}
+.mc img{width:100%;aspect-ratio:2/3;object-fit:cover;background:var(--bg2);display:block}
+.mc .mi{padding:7px 8px}
+.mc .mt{font-size:11px;font-weight:500;color:var(--tp);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mc .mc2{font-size:10px;color:var(--ts);margin-top:2px}
+.mc .mbk{position:absolute;top:6px;right:6px;background:var(--bg);border:0.5px solid var(--bd);border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2}
+.mc .mbk i{font-size:14px;color:var(--ts)}
+.mc .mbk.on i{color:#D4537E}
+.tag{display:inline-block;font-size:10px;padding:2px 6px;border-radius:4px;margin-top:3px}
+.tn{background:var(--acl);color:var(--ac2)}
+.th{background:#FAECE7;color:#993C1D}
+.tu{background:#FAEEDA;color:#854F0B}
+.tc{background:#EAF3DE;color:#3B6D11}
+
+.dp{display:none;padding:1rem}
+.dp.on{display:block}
+.dh{display:flex;gap:1rem;margin-bottom:1rem;background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--rl);padding:1rem}
+.dc{width:130px;flex-shrink:0}
+.dc img{width:100%;border-radius:var(--rm);aspect-ratio:2/3;object-fit:cover;background:var(--bg2)}
+.dm{flex:1;min-width:0}
+.dm h2{font-size:16px;font-weight:500;color:var(--tp);margin-bottom:5px;line-height:1.4}
+.tgs{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px}
+.tg{font-size:10px;padding:2px 7px;border-radius:12px;background:var(--acl);color:var(--ac2)}
+.dsc{font-size:12px;color:var(--ts);line-height:1.7;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px}
+.dss{display:flex;gap:12px;flex-wrap:wrap}
+.dst{font-size:11px;color:var(--ts);display:flex;align-items:center;gap:3px}
+.da{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.da button{padding:6px 12px;border-radius:var(--rm);font-size:12px;cursor:pointer;border:0.5px solid var(--bd);background:var(--bg2);color:var(--tp);display:flex;align-items:center;gap:4px}
+.da button:hover{background:var(--acl);color:var(--ac2);border-color:var(--acl2)}
+.da .dbk{background:var(--acl);color:var(--ac2);border-color:var(--acl2)}
+.cl{background:var(--bg);border:0.5px solid var(--bd);border-radius:var(--rl);overflow:hidden;margin-bottom:1rem}
+.cfi{display:flex;align-items:center;padding:10px 12px;border-bottom:0.5px solid var(--bd);cursor:pointer}
+.cfi:hover{background:var(--bg2)}
+.cfi .cn{font-size:12px;font-weight:500;color:var(--tp);min-width:70px}
+.cfi .ct{font-size:11px;color:var(--ts);flex:1;margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cfi .cd{font-size:11px;color:var(--ts)}
+.cfi .lf{font-size:11px;padding:2px 6px;border-radius:4px;margin-left:6px}
+
+#rp{display:none;background:#111}
+#rp.on{display:block}
+#rn{background:#1a1a1a;padding:8px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #333}
+.rbb{color:#bbb;background:none;border:none;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:3px;padding:5px 8px;border-radius:6px}
+.rbb:hover{background:#333;color:#fff}
+#rt{color:#ddd;font-size:12px;font-weight:500;flex:1;text-align:center}
+.rnb{background:#2a2a2a;border:none;color:#bbb;padding:5px 10px;border-radius:6px;font-size:12px;cursor:pointer}
+.rnb:hover{background:#444;color:#fff}
+.rnb:disabled{opacity:0.3;cursor:default}
+#rmode{background:#2a2a2a;border:none;color:#bbb;padding:5px 8px;border-radius:6px;font-size:12px;cursor:pointer}
+#rc{padding:8px 0;background:#111}
+#rc img{width:100%;display:block;max-width:800px;margin:0 auto 2px}
+#rld{color:#888;text-align:center;padding:2rem;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:8px}
+
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#3C3489;color:#CECBF6;padding:8px 16px;border-radius:var(--rm);font-size:12px;z-index:999;opacity:0;transition:opacity 0.2s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1}
+
+.lc{display:flex;justify-content:center;padding:2rem}
+.sp{display:inline-block;width:22px;height:22px;border:2px solid var(--bd);border-top-color:var(--ac);border-radius:50%;animation:spin 0.7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:2rem;color:var(--ts);font-size:13px}
+.empty i{font-size:32px;display:block;margin-bottom:8px;color:var(--bd2)}
+
+.hrow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;margin-bottom:1.5rem;scrollbar-width:none}
+.hrow::-webkit-scrollbar{display:none}
+.hc{flex-shrink:0;width:100px;cursor:pointer}
+.hc img{width:100px;height:140px;object-fit:cover;border-radius:var(--rm);background:var(--bg2);display:block;border:0.5px solid var(--bd)}
+.hc .ht{font-size:11px;color:var(--tp);margin-top:4px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hc .hc2{font-size:10px;color:var(--ts);margin-top:1px}
+
+.pbar{display:flex;align-items:center;gap:8px;margin-bottom:1rem}
+.pbar button{padding:5px 10px;border-radius:var(--rm);font-size:12px;cursor:pointer;border:0.5px solid var(--bd);background:var(--bg);color:var(--tp)}
+.pbar button:hover{background:var(--acl);color:var(--ac2)}
+.pbar button:disabled{opacity:0.4;cursor:default}
+.pbar span{font-size:12px;color:var(--ts)}
+</style>
+
+<div id="app">
+<nav id="nav">
+  <div class="logo" onclick="goHome()"><i class="ti ti-book-2"></i>Sotusmanga</div>
+  <div id="sw">
+    <i class="ti ti-search si"></i>
+    <input type="text" placeholder="ค้นหามังงะ..." id="sinp" oninput="onSI()" onfocus="onSF()" onblur="setTimeout(()=>{document.getElementById('sr').classList.remove('show')},180)">
+    <i class="ti ti-x sx" id="scl" onclick="clearSearch()"></i>
+    <div id="sr"></div>
+  </div>
+  <div class="nav-r">
+    <button class="nb act" id="nb-home" onclick="goHome()"><i class="ti ti-home"></i>หน้าหลัก</button>
+    <button class="nb" id="nb-bk" onclick="showBookmarks()"><i class="ti ti-heart"></i>บันทึก</button>
+    <button class="nb" id="nb-hi" onclick="showHistory()"><i class="ti ti-history"></i>ประวัติ</button>
+  </div>
+</nav>
+
+<div id="home-page" class="page on">
+  <div class="gh" id="genre-row">
+    <span class="gp act" onclick="setGenre('','all',this)">ทั้งหมด</span>
+    <span class="gp" onclick="setGenre('4d32cc48-9f4b-4249-86fc-3b2dc42575b3','action',this)">แอคชั่น</span>
+    <span class="gp" onclick="setGenre('cdc58593-87dd-415e-bbc0-2ec27bf404cc','romance',this)">โรแมนติก</span>
+    <span class="gp" onclick="setGenre('b9af3a63-f058-46de-a9a0-e0c13906197a','fantasy',this)">แฟนตาซี</span>
+    <span class="gp" onclick="setGenre('eabc5b4c-d38e-4ad3-ba1d-f7c2db836e76','drama',this)">ดราม่า</span>
+    <span class="gp" onclick="setGenre('5ca48047-b1f0-4573-a173-56645735a43c','scifi',this)">ไซไฟ</span>
+    <span class="gp" onclick="setGenre('391b0423-d847-456f-aff0-8f0cdd4c3357','action2',this)">การผจญภัย</span>
+    <span class="gp" onclick="setGenre('87cc87cd-a395-47af-b27a-93258283bbc6','slice',this)">ชีวิตประจำวัน</span>
+  </div>
+  <div id="hl" class="lc"><div class="sp"></div></div>
+  <div id="hc" style="display:none">
+    <p class="stitle"><i class="ti ti-flame"></i>มังงะยอดนิยม</p>
+    <div class="mg" id="pop-g"></div>
+    <div class="pbar"><button onclick="prevPage('pop')" id="pprev" disabled><i class="ti ti-chevron-left"></i></button><span id="pinfo">หน้า 1</span><button onclick="nextPage('pop')" id="pnext"><i class="ti ti-chevron-right"></i></button></div>
+    <p class="stitle"><i class="ti ti-clock"></i>อัปเดตล่าสุด</p>
+    <div class="mg" id="lat-g"></div>
+  </div>
+</div>
+
+<div id="bk-page" class="page">
+  <p class="stitle"><i class="ti ti-heart"></i>รายการที่บันทึกไว้</p>
+  <div id="bk-content"></div>
+</div>
+
+<div id="hi-page" class="page">
+  <p class="stitle"><i class="ti ti-history"></i>ประวัติการอ่าน</p>
+  <div style="display:flex;justify-content:flex-end;margin-bottom:10px"><button style="font-size:12px;padding:5px 10px;border-radius:var(--rm);border:0.5px solid var(--bd);background:var(--bg);color:var(--ts);cursor:pointer" onclick="clearHistory()"><i class="ti ti-trash" style="font-size:13px;vertical-align:-1px"></i> ล้างประวัติ</button></div>
+  <div id="hi-content"></div>
+</div>
+
+<div id="det-page" class="dp">
+  <div id="det-content"></div>
+</div>
+
+<div id="rp">
+  <div id="rn">
+    <button class="rbb" id="rbk"><i class="ti ti-arrow-left" style="font-size:15px"></i> กลับ</button>
+    <span id="rt">กำลังโหลด...</span>
+    <button class="rnb" id="rpc" onclick="changeChap(-1)"><i class="ti ti-chevron-left"></i></button>
+    <button class="rnb" id="rnc" onclick="changeChap(1)"><i class="ti ti-chevron-right"></i></button>
+    <select id="rmode" onchange="applyMode()" title="โหมดอ่าน"><option value="v">⬇ ต่อเนื่อง</option><option value="h">↔ ทีละหน้า</option></select>
+  </div>
+  <div id="rc"><div id="rld"><div class="sp" style="border-color:#444;border-top-color:#7F77DD;width:28px;height:28px"></div><p>กำลังโหลดภาพ...</p></div></div>
+</div>
+
+<div id="toast"></div>
+</div>
+
+<script>
+const API='https://api.mangadex.org';
+let BK=JSON.parse(localStorage.getItem('smBK')||'{}');
+let HI=JSON.parse(localStorage.getItem('smHI')||'[]');
+let curManga=null,curChaps=[],curChIdx=0,curPages=[],curPageIdx=0;
+let curGenreTag='',popPage=0,rMode='v';
+const NO_IMG='data:image/svg+xml,%3Csvg xmlns%3D%22http%3A//www.w3.org/2000/svg%22 width%3D%22130%22 height%3D%22190%22%3E%3Crect width%3D%22130%22 height%3D%22190%22 fill%3D%22%23EEEDFE%22/%3E%3Ctext x%3D%2265%22 y%3D%22100%22 text-anchor%3D%22middle%22 fill%3D%22%237F77DD%22 font-size%3D%2211%22%3Eไม่มีภาพ%3C/text%3E%3C/svg%3E';
+
+function saveBK(){localStorage.setItem('smBK',JSON.stringify(BK))}
+function saveHI(){localStorage.setItem('smHI',JSON.stringify(HI))}
+
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+async function api(path){
+  const r=await fetch(API+path,{headers:{'Accept':'application/json'}});
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+
+function cvr(id,fn,sz=256){return fn?`https://uploads.mangadex.org/covers/${id}/${fn}.${sz}.jpg`:NO_IMG}
+function gtitle(m){const t=m.attributes?.title;return t?.th||t?.en||Object.values(t||{})[0]||'ไม่มีชื่อ'}
+function gdesc(m){const d=m.attributes?.description;return d?.th||d?.en||Object.values(d||{})[0]||''}
+function gtags(m){return(m.attributes?.tags||[]).slice(0,5).map(t=>t.attributes?.name?.en||'').filter(Boolean)}
+function gcvr(m){const r=m.relationships?.find(x=>x.type==='cover_art');return cvr(m.id,r?.attributes?.fileName)}
+
+function isBK(id){return !!BK[id]}
+function toggleBK(id,title,cover,e){
+  if(e){e.stopPropagation();}
+  if(BK[id]){delete BK[id];toast('ลบออกจากรายการแล้ว')}
+  else{BK[id]={id,title,cover,ts:Date.now()};toast('บันทึกแล้ว!')}
+  saveBK();
+  document.querySelectorAll(`.mbk[data-id="${id}"]`).forEach(b=>{
+    b.classList.toggle('on',!!BK[id]);
+    b.querySelector('i').className=BK[id]?'ti ti-heart':'ti ti-heart';
+  });
+  if(BK[id])document.querySelectorAll(`.mbk[data-id="${id}"] i`).forEach(i=>i.style.color='#D4537E');
+  else document.querySelectorAll(`.mbk[data-id="${id}"] i`).forEach(i=>i.style.color='');
+}
+
+function addHistory(manga,chap){
+  const entry={mangaId:manga.id,title:gtitle(manga),cover:gcvr(manga),chapId:chap.id,chapNum:chap.attributes?.chapter||'?',ts:Date.now()};
+  HI=HI.filter(h=>h.mangaId!==manga.id||h.chapId!==chap.id);
+  HI.unshift(entry);
+  if(HI.length>50)HI=HI.slice(0,50);
+  saveHI();
+}
+
+function mkCard(m,badgeCls,badgeTxt){
+  const cover=gcvr(m);const title=gtitle(m);const ch=m.attributes?.lastChapter;
+  const bk=isBK(m.id);
+  const d=document.createElement('div');d.className='mc';
+  d.innerHTML=`<div class="mbk${bk?' on':''}" data-id="${m.id}" onclick="toggleBK('${m.id}','${title.replace(/'/g,"\\'")}','${cover}',event)"><i class="ti ti-heart" style="${bk?'color:#D4537E':''}"></i></div>
+  <img src="${cover}" alt="" loading="lazy" onerror="this.src='${NO_IMG}'">
+  <div class="mi"><div class="mt">${title}</div>${ch?`<div class="mc2">ตอน ${ch}</div>`:''}${badgeCls?`<span class="tag ${badgeCls}">${badgeTxt}</span>`:''}</div>`;
+  d.addEventListener('click',()=>showDetail(m.id));
+  return d;
+}
+
+async function loadHome(){
+  document.getElementById('hl').style.display='flex';
+  document.getElementById('hc').style.display='none';
+  const tParam=curGenreTag?`&includedTags[]=${curGenreTag}`:'';
+  const off=popPage*12;
+  try{
+    const [p,l]=await Promise.all([
+      api(`/manga?limit=12&offset=${off}&order[followedCount]=desc&includes[]=cover_art&availableTranslatedLanguage[]=th&availableTranslatedLanguage[]=en&contentRating[]=safe&contentRating[]=suggestive${tParam}`),
+      api(`/manga?limit=12&order[updatedAt]=desc&includes[]=cover_art&availableTranslatedLanguage[]=th&availableTranslatedLanguage[]=en&contentRating[]=safe&contentRating[]=suggestive${tParam}`)
+    ]);
+    document.getElementById('hl').style.display='none';
+    document.getElementById('hc').style.display='';
+    const pg=document.getElementById('pop-g');pg.innerHTML='';
+    const lg=document.getElementById('lat-g');lg.innerHTML='';
+    (p.data||[]).forEach((m,i)=>pg.appendChild(mkCard(m,'th','ฮอต')));
+    (l.data||[]).forEach(m=>lg.appendChild(mkCard(m,'tu','อัปเดต')));
+    document.getElementById('pinfo').textContent=`หน้า ${popPage+1}`;
+    document.getElementById('pprev').disabled=popPage===0;
+    document.getElementById('pnext').disabled=!(p.data?.length===12);
+  }catch(e){
+    document.getElementById('hl').innerHTML='<p class="empty">โหลดไม่สำเร็จ กรุณาลองใหม่</p>';
+  }
+}
+
+function prevPage(t){if(popPage>0){popPage--;loadHome()}}
+function nextPage(t){popPage++;loadHome()}
+
+function setGenre(id,name,el){
+  curGenreTag=id;popPage=0;
+  document.querySelectorAll('.gp').forEach(g=>g.classList.remove('act'));
+  el.classList.add('act');
+  loadHome();
+}
+
+async function showDetail(id){
+  showPage(null);
+  const dp=document.getElementById('det-page');dp.className='dp on';
+  document.getElementById('det-content').innerHTML='<div class="lc"><div class="sp"></div></div>';
+  try{
+    const[mr,cr]=await Promise.all([
+      api(`/manga/${id}?includes[]=cover_art&includes[]=author&includes[]=artist`),
+      api(`/manga/${id}/feed?limit=100&order[chapter]=desc&translatedLanguage[]=th&translatedLanguage[]=en&contentRating[]=safe&contentRating[]=suggestive`)
+    ]);
+    const m=mr.data;curManga=m;
+    const chaps=(cr.data||[]).filter(c=>c.attributes?.pages>0);
+    curChaps=chaps;
+    const cover=gcvr(m);const title=gtitle(m);const desc=gdesc(m);
+    const tags=gtags(m);
+    const author=m.relationships?.find(r=>r.type==='author')?.attributes?.name||'';
+    const sta={ongoing:'กำลังออก',completed:'จบแล้ว',hiatus:'หยุดพัก'}[m.attributes?.status]||'';
+    const bk=isBK(id);
+    document.getElementById('det-content').innerHTML=`
+    <button style="background:none;border:none;color:var(--ts);font-size:12px;cursor:pointer;display:flex;align-items:center;gap:3px;margin-bottom:10px" onclick="goHome()"><i class="ti ti-arrow-left" style="font-size:14px"></i> กลับ</button>
+    <div class="dh">
+      <div class="dc"><img src="${cover}" alt="" onerror="this.src='${NO_IMG}'"></div>
+      <div class="dm">
+        <h2>${title}</h2>
+        <div class="tgs">${tags.map(t=>`<span class="tg">${t}</span>`).join('')}${sta?`<span class="tg" style="background:#E1F5EE;color:#0F6E56">${sta}</span>`:''}</div>
+        ${author?`<div style="font-size:11px;color:var(--ts);margin-bottom:5px"><i class="ti ti-user" style="font-size:13px;vertical-align:-1px"></i> ${author}</div>`:''}
+        <div class="dsc">${desc||'ไม่มีคำอธิบาย'}</div>
+        <div class="dss">
+          <span class="dst"><i class="ti ti-list"></i> ${chaps.length} ตอน</span>
+          <span class="dst"><i class="ti ti-star"></i> ${m.attributes?.rating?.average?.toFixed(1)||'N/A'}</span>
+        </div>
+        <div class="da">
+          ${chaps.length?`<button onclick="openReader(0)" style="background:var(--ac2);color:#fff;border-color:var(--ac2)"><i class="ti ti-player-play"></i> อ่านตอนแรก</button>`:''}
+          <button class="${bk?'dbk':''}" id="bk-btn" onclick="toggleBKDetail('${id}','${title.replace(/'/g,"\\'")}','${cover}')"><i class="ti ti-heart"></i> ${bk?'บันทึกแล้ว':'บันทึก'}</button>
+        </div>
+      </div>
+    </div>
+    <p class="stitle" style="margin-bottom:8px"><i class="ti ti-list"></i> รายการตอน (${chaps.length})</p>
+    <div class="cl" id="chlist"></div>`;
+    const cl=document.getElementById('chlist');
+    if(!chaps.length){cl.innerHTML='<p class="empty">ยังไม่มีตอน</p>';return;}
+    chaps.forEach((ch,i)=>{
+      const num=ch.attributes?.chapter||'?';
+      const vol=ch.attributes?.volume?`Vol.${ch.attributes.volume} `:'';
+      const date=ch.attributes?.updatedAt?new Date(ch.attributes.updatedAt).toLocaleDateString('th-TH',{day:'numeric',month:'short'}):'';
+      const lang=ch.attributes?.translatedLanguage==='th'?'🇹🇭':'🌐';
+      const ttl=ch.attributes?.title||'';
+      const el=document.createElement('div');el.className='cfi';
+      el.innerHTML=`<span class="cn">${lang} ตอน ${num}</span><span class="ct">${vol}${ttl}</span><span class="cd">${date}</span><i class="ti ti-chevron-right" style="font-size:13px;color:var(--ts);margin-left:6px"></i>`;
+      el.onclick=()=>openReader(i);
+      cl.appendChild(el);
+    });
+  }catch(e){document.getElementById('det-content').innerHTML='<p class="empty">โหลดไม่สำเร็จ</p>';}
+}
+
+function toggleBKDetail(id,title,cover){
+  toggleBK(id,title,cover,null);
+  const btn=document.getElementById('bk-btn');
+  if(!btn)return;
+  const bk=isBK(id);
+  btn.className=bk?'dbk':'';
+  btn.innerHTML=`<i class="ti ti-heart"></i> ${bk?'บันทึกแล้ว':'บันทึก'}`;
+}
+
+async function openReader(idx){
+  curChIdx=idx;
+  const ch=curChaps[idx];
+  showPage('rp');
+  document.getElementById('rt').textContent=`${gtitle(curManga)} - ตอน ${ch?.attributes?.chapter||'?'}`;
+  document.getElementById('rpc').disabled=idx>=curChaps.length-1;
+  document.getElementById('rnc').disabled=idx<=0;
+  document.getElementById('rbk').onclick=()=>{showPage(null);document.getElementById('det-page').className='dp on'};
+  const rc=document.getElementById('rc');
+  rc.innerHTML='<div id="rld"><div class="sp" style="border-color:#444;border-top-color:#7F77DD;width:28px;height:28px"></div><p style="color:#888;font-size:13px;margin-top:8px">กำลังโหลด...</p></div>';
+  addHistory(curManga,ch);
+  try{
+    const pr=await api(`/at-home/server/${ch.id}`);
+    const base=pr.baseUrl,hash=pr.chapter?.hash,pages=pr.chapter?.data||[];
+    curPages=pages;curPageIdx=0;
+    if(!pages.length){rc.innerHTML='<p style="color:#888;text-align:center;padding:2rem;font-size:13px">ไม่มีหน้า</p>';return;}
+    renderPages(base,hash,pages);
+  }catch(e){
+    rc.innerHTML='<p style="color:#888;text-align:center;padding:2rem;font-size:13px">โหลดไม่สำเร็จ กรุณาลองตอนอื่น</p>';
+  }
+}
+
+function renderPages(base,hash,pages){
+  const rc=document.getElementById('rc');rc.innerHTML='';
+  rMode=document.getElementById('rmode').value;
+  if(rMode==='v'){
+    pages.forEach((p,i)=>{
+      const img=document.createElement('img');
+      img.loading='lazy';
+      img.src=`${base}/data/${hash}/${p}`;
+      img.onerror=()=>{img.src=`${base}/data-saver/${hash}/${p}`;};
+      img.alt=`หน้า ${i+1}`;
+      rc.appendChild(img);
+    });
+  } else {
+    showSinglePage(base,hash,pages,0);
+  }
+  window.scrollTo(0,0);
+}
+
+function showSinglePage(base,hash,pages,idx){
+  const rc=document.getElementById('rc');rc.innerHTML='';
+  const nav=document.createElement('div');
+  nav.style.cssText='display:flex;align-items:center;justify-content:center;gap:12px;padding:8px;background:#1a1a1a;border-bottom:1px solid #333';
+  nav.innerHTML=`<button class="rnb" onclick="spNav(-1)" id="sp-prev" ${idx===0?'disabled':''}>◀ ก่อนหน้า</button><span style="color:#aaa;font-size:12px">${idx+1} / ${pages.length}</span><button class="rnb" onclick="spNav(1)" id="sp-next" ${idx===pages.length-1?'disabled':''}>ถัดไป ▶</button>`;
+  rc.appendChild(nav);
+  const img=document.createElement('img');
+  img.src=`${base}/data/${hash}/${pages[idx]}`;
+  img.onerror=()=>{img.src=`${base}/data-saver/${hash}/${pages[idx]}`;};
+  img.alt=`หน้า ${idx+1}`;
+  img.style.cssText='width:100%;max-width:800px;display:block;margin:0 auto';
+  rc.appendChild(img);
+  rc._base=base;rc._hash=hash;rc._pages=pages;rc._idx=idx;
+}
+
+function spNav(d){
+  const rc=document.getElementById('rc');
+  const ni=rc._idx+d;
+  if(ni>=0&&ni<rc._pages.length)showSinglePage(rc._base,rc._hash,rc._pages,ni);
+}
+
+function applyMode(){
+  const rc=document.getElementById('rc');
+  if(rc._base&&rc._hash&&rc._pages)renderPages(rc._base,rc._hash,rc._pages);
+}
+
+function changeChap(d){
+  const ni=curChIdx+d;
+  if(ni>=0&&ni<curChaps.length)openReader(ni);
+}
+
+function showPage(id){
+  ['home-page','bk-page','hi-page'].forEach(p=>{document.getElementById(p).className='page'+(id===p?' on':'')});
+  document.getElementById('det-page').className='dp';
+  document.getElementById('rp').className=id==='rp'?'on':'';
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('act'));
+  if(id==='home-page'||!id)document.getElementById('nb-home').classList.add('act');
+  if(id==='bk-page')document.getElementById('nb-bk').classList.add('act');
+  if(id==='hi-page')document.getElementById('nb-hi').classList.add('act');
+}
+
+function goHome(){showPage('home-page');if(!document.getElementById('pop-g').children.length)loadHome();}
+
+function showBookmarks(){
+  showPage('bk-page');
+  const c=document.getElementById('bk-content');
+  const items=Object.values(BK).sort((a,b)=>b.ts-a.ts);
+  if(!items.length){c.innerHTML='<div class="empty"><i class="ti ti-heart"></i>ยังไม่มีรายการที่บันทึก</div>';return;}
+  const g=document.createElement('div');g.className='hrow';
+  items.forEach(it=>{
+    const d=document.createElement('div');d.className='hc';d.style.cursor='pointer';
+    d.innerHTML=`<img src="${it.cover}" alt="" onerror="this.src='${NO_IMG}'" style="width:100px;height:140px;object-fit:cover;border-radius:var(--rm);background:var(--bg2);border:0.5px solid var(--bd)"><div class="ht">${it.title}</div>`;
+    d.onclick=()=>showDetail(it.id);
+    g.appendChild(d);
+  });
+  c.innerHTML='';c.appendChild(g);
+  const list=document.createElement('div');list.className='mg';
+  items.forEach(it=>{
+    const d=document.createElement('div');d.className='mc';
+    d.innerHTML=`<div class="mbk on" data-id="${it.id}" onclick="toggleBK('${it.id}','${it.title.replace(/'/g,"\\'")}','${it.cover}',event);showBookmarks()"><i class="ti ti-heart" style="color:#D4537E"></i></div><img src="${it.cover}" alt="" onerror="this.src='${NO_IMG}'" loading="lazy"><div class="mi"><div class="mt">${it.title}</div><div class="mc2">บันทึกไว้</div></div>`;
+    d.addEventListener('click',()=>showDetail(it.id));
+    list.appendChild(d);
+  });
+  c.appendChild(list);
+}
+
+function showHistory(){
+  showPage('hi-page');
+  const c=document.getElementById('hi-content');
+  if(!HI.length){c.innerHTML='<div class="empty"><i class="ti ti-history"></i>ยังไม่มีประวัติการอ่าน</div>';return;}
+  c.innerHTML='';
+  const list=document.createElement('div');list.className='mg';
+  HI.forEach(it=>{
+    const d=document.createElement('div');d.className='mc';
+    const date=new Date(it.ts).toLocaleDateString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    d.innerHTML=`<img src="${it.cover}" alt="" onerror="this.src='${NO_IMG}'" loading="lazy"><div class="mi"><div class="mt">${it.title}</div><div class="mc2">ตอน ${it.chapNum}</div><div class="mc2">${date}</div></div>`;
+    d.onclick=()=>showDetail(it.mangaId);
+    list.appendChild(d);
+  });
+  c.appendChild(list);
+}
+
+function clearHistory(){HI=[];saveHI();showHistory();toast('ล้างประวัติแล้ว')}
+
+let st;
+async function onSI(){
+  const q=document.getElementById('sinp').value.trim();
+  document.getElementById('scl').style.display=q?'block':'none';
+  if(!q){document.getElementById('sr').classList.remove('show');return;}
+  clearTimeout(st);
+  st=setTimeout(async()=>{
+    const sr=document.getElementById('sr');
+    sr.innerHTML='<div style="padding:8px 10px;font-size:12px;color:var(--ts)">กำลังค้นหา...</div>';
+    sr.classList.add('show');
+    try{
+      const res=await api(`/manga?title=${encodeURIComponent(q)}&limit=8&includes[]=cover_art&contentRating[]=safe&contentRating[]=suggestive`);
+      if(!res.data?.length){sr.innerHTML='<div style="padding:8px 10px;font-size:12px;color:var(--ts)">ไม่พบผลลัพธ์</div>';return;}
+      sr.innerHTML='';
+      res.data.forEach(m=>{
+        const cover=gcvr(m);const title=gtitle(m);const tags=gtags(m).slice(0,2).join(', ');
+        const el=document.createElement('div');el.className='sri';
+        el.innerHTML=`<img src="${cover}" onerror="this.src='${NO_IMG}'" alt=""><div><div class="st">${title}</div><div class="ss">${tags}</div></div>`;
+        el.onmousedown=()=>{clearSearch();showDetail(m.id);};
+        sr.appendChild(el);
+      });
+    }catch(e){sr.innerHTML='<div style="padding:8px 10px;font-size:12px;color:var(--ts)">เกิดข้อผิดพลาด</div>';}
+  },350);
+}
+
+function onSF(){if(document.getElementById('sinp').value.trim())document.getElementById('sr').classList.add('show')}
+function clearSearch(){document.getElementById('sinp').value='';document.getElementById('scl').style.display='none';document.getElementById('sr').classList.remove('show')}
+
+loadHome();
+</script>
